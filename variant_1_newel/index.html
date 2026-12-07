@@ -1,0 +1,461 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Кухни и встроенная мебель на заказ | Архитектурный шаблон 1</title>
+  <meta
+    name="description"
+    content="Производство кухонь, шкафов и гардеробных по индивидуальным размерам в Москве и МО. Бесплатный выезд замерщика с образцами материалов."
+  />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Manrope:wght@400;500;600&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="site-header" id="siteHeader">
+    <a href="#top" class="brand-link">
+      <span class="brand-mark" data-bind="brandName">МАСТЕРСКАЯ КОРПУСА</span>
+      <span class="brand-sub" data-bind="city">Москва и Московская область</span>
+    </a>
+
+    <nav class="header-nav" aria-label="Основная навигация">
+      <div class="nav-links">
+        <a href="#about" class="nav-link">О мастерской</a>
+        <a href="#services" class="nav-link">Услуги</a>
+        <a href="#projects" class="nav-link">Проекты</a>
+        <a href="#testimonials" class="nav-link">Отзывы</a>
+        <a href="#contact" class="nav-link">Контакты</a>
+      </div>
+      <div class="header-actions">
+        <a href="tel:+79000000000" class="btn btn-outline" data-bind-tel>Позвонить</a>
+        <button type="button" class="btn btn-white" data-open-modal="measureModal">Бесплатный замер</button>
+        <button type="button" class="burger-btn" id="burgerBtn" aria-label="Открыть меню" aria-expanded="false">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+            <line x1="3" y1="7" x2="21" y2="7" />
+            <line x1="3" y1="12" x2="21" y2="12" />
+            <line x1="3" y1="17" x2="21" y2="17" />
+          </svg>
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <div class="mobile-drawer" id="mobileDrawer" aria-hidden="true">
+    <button type="button" class="drawer-close" data-close-drawer aria-label="Закрыть меню">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+        <line x1="5" y1="5" x2="19" y2="19" />
+        <line x1="19" y1="5" x2="5" y2="19" />
+      </svg>
+    </button>
+    <nav class="mobile-drawer-nav" aria-label="Мобильное меню">
+      <a href="#about" data-close-drawer>О мастерской</a>
+      <a href="#services" data-close-drawer>Направления работы</a>
+      <a href="#projects" data-close-drawer>Реализованные проекты</a>
+      <a href="#testimonials" data-close-drawer>Отзывы клиентов</a>
+      <a href="#contact" data-close-drawer>Расчёт и контакты</a>
+    </nav>
+    <div style="display:flex;flex-direction:column;gap:12px;">
+      <button type="button" class="btn btn-white" data-open-modal="measureModal" data-close-drawer>Вызвать замерщика</button>
+      <a href="tel:+79000000000" class="btn btn-outline" data-bind-tel data-bind="phoneDisplay">+7 (900) 000-00-00</a>
+    </div>
+  </div>
+
+  <aside class="messenger-dock" aria-label="Быстрая связь">
+    <a href="https://t.me/username_placeholder" class="dock-item" data-bind-tg target="_blank" rel="noopener noreferrer" aria-label="Написать в Telegram">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+        <path d="M21 3L2 11l7 2.5L18 7l-6.5 8.5L19 21l2-18z" />
+      </svg>
+    </a>
+    <a href="https://wa.me/79000000000" class="dock-item" data-bind-wa target="_blank" rel="noopener noreferrer" aria-label="Написать в WhatsApp">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+        <path d="M21 11.5a8.5 8.5 0 0 1-12.6 7.4L3 20l1.2-5.1A8.5 8.5 0 1 1 21 11.5z" />
+      </svg>
+    </a>
+    <a href="tel:+79000000000" class="dock-item" data-bind-tel aria-label="Позвонить">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+        <path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 2 .7 2.9a2 2 0 0 1-.4 2.1L8.1 10a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.9.6 2.9.7A2 2 0 0 1 22 16.9z" />
+      </svg>
+    </a>
+  </aside>
+
+  <main id="top">
+    <section class="hero">
+      <div class="hero-bg">
+        <img src="assets/hero.jpg" alt="Кухня на заказ с островом в шпоне ореха и тёплой подсветкой" />
+      </div>
+      <div class="hero-scrim" aria-hidden="true"></div>
+
+      <div class="hero-content">
+        <span class="hero-eyebrow" data-bind="heroEyebrow">ДЕМО-ШАБЛОН ДЛЯ МЕБЕЛЬНОГО ПРОИЗВОДСТВА · МОСКВА И МО</span>
+        <h1 class="hero-title">
+          <span class="hero-line"><span>КУХНИ И ШКАФЫ</span></span>
+          <span class="hero-line"><span>ПО ТОЧНЫМ РАЗМЕРАМ</span></span>
+          <span class="hero-line"><span>С ПРОИЗВОДСТВА</span></span>
+        </h1>
+        <p class="hero-lead">
+          Проектируем, распиливаем на ЧПУ и монтируем корпусную мебель без салонных наценок. Приезжаем на замер с реальными образцами фасадов, столешниц и фурнитуры.
+        </p>
+        <div class="hero-cta-group">
+          <button type="button" class="btn btn-white" data-open-modal="measureModal">Записаться на замер</button>
+          <a href="#projects" class="btn btn-outline">Смотреть проекты</a>
+        </div>
+      </div>
+
+      <div class="hero-footer-strip">
+        <span>Срок изготовления от 21 дня</span>
+        <span>Точная смета до начала работ</span>
+        <span>Фурнитура Blum и Hettich</span>
+        <span>Штатная сборка и уборка</span>
+      </div>
+    </section>
+
+    <section class="arch-wrapper" id="about">
+      <div class="arch-frame">
+        <div class="band-header">
+          <div>
+            <span class="kicker">О производстве</span>
+            <h2 class="section-heading reveal-up" data-reveal>Мебель под геометрию квартиры</h2>
+          </div>
+          <p class="band-note">Работаем напрямую из цеха: от лазерного замера до подключения встроенной техники.</p>
+        </div>
+
+        <div class="split-50">
+          <div class="split-media">
+            <img src="assets/about.jpg" alt="Деталировка и материалы корпусной мебели на заказ" class="reveal-photo" data-reveal />
+          </div>
+          <div class="split-body">
+            <div>
+              <p class="reveal-left" data-reveal>
+                Не привязываемся к стандартным модулям по 40 или 60 сантиметров. Изготавливаем шкафы и кухни строго по размерам стен, учитывая трубы, выступы, неровности углов и высоту потолков.
+              </p>
+              <p class="reveal-left" data-reveal>
+                На замер технолог привозит чемодан с выкрасами эмали, пластиком HPL, образцами шпона и кварцевого камня, чтобы вы видели оттенки при освещении вашей комнаты.
+              </p>
+
+              <ul class="fact-list">
+                <li>
+                  <span>Кромкование деталей</span>
+                  <strong>PUR-клей без зазоров</strong>
+                </li>
+                <li>
+                  <span>Каркас и наполнение</span>
+                  <strong>ЛДСП Egger / МДФ в эмали</strong>
+                </li>
+                <li>
+                  <span>Фиксация цены</span>
+                  <strong>В договоре до запуска в цех</strong>
+                </li>
+                <li>
+                  <span>Гарантия на сборку и узлы</span>
+                  <strong>24 месяца по договору</strong>
+                </li>
+              </ul>
+            </div>
+
+            <div>
+              <button type="button" class="btn btn-white" data-open-modal="measureModal">Пригласить замерщика с образцами</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="band-header" style="border-top: 1px solid var(--line-hairline);">
+          <div>
+            <span class="kicker">Принципы работы</span>
+            <h2 class="section-heading reveal-up" data-reveal>Почему заказывают у нас</h2>
+          </div>
+        </div>
+
+        <div class="benefits-grid">
+          <article class="benefit-col reveal-up" data-reveal>
+            <span class="benefit-num">01</span>
+            <h3 class="benefit-title">Лазерный замер и проект</h3>
+            <p class="benefit-text">Снимаем точные диагонали, фиксируем розетки и выводы воды, сразу согласовываем 3D-схему.</p>
+          </article>
+          <article class="benefit-col reveal-up" data-reveal>
+            <span class="benefit-num">02</span>
+            <h3 class="benefit-title">Прозрачная смета</h3>
+            <p class="benefit-text">Расписываем стоимость корпуса, фасадов, столешницы и фурнитуры по позициям без скрытых доплат.</p>
+          </article>
+          <article class="benefit-col reveal-up" data-reveal>
+            <span class="benefit-num">03</span>
+            <h3 class="benefit-title">Проверенная фурнитура</h3>
+            <p class="benefit-text">Ставим петли с доводчиками, ящики скрытого монтажа и подъёмники Blum или Hettich.</p>
+          </article>
+          <article class="benefit-col reveal-up" data-reveal>
+            <span class="benefit-num">04</span>
+            <h3 class="benefit-title">Аккуратный монтаж</h3>
+            <p class="benefit-text">Штатные мастера собирают гарнитур за 1–2 дня, врезают мойку и оставляют чистое помещение.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="arch-wrapper" id="services">
+      <div class="arch-frame">
+        <div class="band-header">
+          <div>
+            <span class="kicker">Специализация</span>
+            <h2 class="section-heading reveal-up" data-reveal>Направления работы</h2>
+          </div>
+          <p class="band-note">Нажмите на категорию слева, чтобы посмотреть детали и материалы.</p>
+        </div>
+
+        <div class="services-split">
+          <div class="services-list-col" id="servicesList"></div>
+          <div class="services-visual-col">
+            <div class="services-photo-box">
+              <img src="assets/hero.jpg" alt="Выбранное направление мебели" id="servicePreviewImg" />
+            </div>
+            <div class="services-visual-caption">
+              <span id="servicePreviewLabel">Кухни на заказ до потолка · Срок от 25 дней</span>
+              <button type="button" class="btn btn-white" id="serviceCalcBtn">Рассчитать проект</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="arch-wrapper" id="projects">
+      <div class="arch-frame">
+        <div class="band-header">
+          <div>
+            <span class="kicker">Портфолио</span>
+            <h2 class="section-heading reveal-up" data-reveal>Реализованные проекты</h2>
+          </div>
+          <p class="band-note">Нажмите на карточку, чтобы открыть состав материалов и срок монтажа.</p>
+        </div>
+
+        <div class="projects-grid" id="projectsGrid"></div>
+
+        <div class="projects-footer">
+          <button type="button" class="btn btn-white" data-open-modal="measureModal">Обсудить похожий проект</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="arch-wrapper" id="testimonials">
+      <div class="arch-frame">
+        <div class="band-header">
+          <div>
+            <span class="kicker">Репутация</span>
+            <h2 class="section-heading reveal-up" data-reveal>Отзывы заказчиков</h2>
+          </div>
+          <a href="https://yandex.ru/maps/" class="btn btn-outline" data-bind-maps target="_blank" rel="noopener noreferrer">
+            <span data-bind="rating">4.9</span> · <span data-bind="reviewsCountText">по оценкам заказчиков на Яндекс Картах</span>
+          </a>
+        </div>
+
+        <div class="testimonials-grid" id="testimonialsGrid"></div>
+      </div>
+    </section>
+
+    <section class="arch-wrapper" id="contact">
+      <div class="arch-frame">
+        <div class="contact-split">
+          <div class="contact-info-col">
+            <div>
+              <span class="kicker">Консультация и расчёт</span>
+              <h2 class="section-heading reveal-up" data-reveal>Обсудим вашу задачу</h2>
+              <p style="margin-top:18px;">
+                Оставьте телефон или примерные размеры стены. Мастер перезвонит в удобное время, назовёт ориентировочную вилку цены по материалам и договорится о выезде замерщика.
+              </p>
+
+              <div class="contact-details">
+                <div class="contact-detail-row">
+                  <span class="contact-detail-label">Телефон</span>
+                  <a href="tel:+79000000000" class="contact-detail-value" data-bind-tel data-bind="phoneDisplay">+7 (900) 000-00-00</a>
+                </div>
+                <div class="contact-detail-row">
+                  <span class="contact-detail-label">Адрес производства</span>
+                  <span class="contact-detail-value" data-bind="address">г. Москва, ул. Промышленная, д. 11, стр. 3</span>
+                </div>
+                <div class="contact-detail-row">
+                  <span class="contact-detail-label">График работы</span>
+                  <span class="contact-detail-value" data-bind="workHours">Ежедневно с 09:30 до 20:30</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="contact-messengers">
+              <a href="https://wa.me/79000000000" class="btn btn-outline" data-bind-wa target="_blank" rel="noopener noreferrer">Написать в WhatsApp</a>
+              <a href="https://t.me/username_placeholder" class="btn btn-outline" data-bind-tg target="_blank" rel="noopener noreferrer">Написать в Telegram</a>
+            </div>
+          </div>
+
+          <div class="contact-form-col">
+            <span class="kicker">Быстрая заявка</span>
+            <form class="underline-form" id="mainOrderForm" data-lead-form>
+              <div class="form-row-2">
+                <div class="u-field">
+                  <label for="mainName">Ваше имя *</label>
+                  <input id="mainName" name="name" type="text" placeholder="Например, Андрей" required />
+                </div>
+                <div class="u-field">
+                  <label for="mainPhone">Телефон *</label>
+                  <input id="mainPhone" name="phone" type="tel" placeholder="+7 (9__) ___-__-__" required />
+                </div>
+              </div>
+
+              <div class="form-row-2">
+                <div class="u-field">
+                  <label for="mainType">Что изготавливаем</label>
+                  <select id="mainType" name="category">
+                    <option value="Кухня на заказ">Кухня на заказ</option>
+                    <option value="Встроенный шкаф">Встроенный шкаф</option>
+                    <option value="Гардеробная система">Гардеробная система</option>
+                    <option value="Прихожая">Прихожая</option>
+                    <option value="Мебель в санузел">Мебель в санузел</option>
+                    <option value="Комплексная меблировка">Комплексная меблировка</option>
+                  </select>
+                </div>
+                <div class="u-field">
+                  <label for="mainDistrict">Район или город МО</label>
+                  <input id="mainDistrict" name="district" type="text" placeholder="Например, Раменки или Химки" />
+                </div>
+              </div>
+
+              <div class="u-field">
+                <label for="mainNote">Размеры или пожелания по материалам</label>
+                <textarea id="mainNote" name="note" placeholder="Угловая кухня 3.2 х 1.8 м, матовые фасады без ручек"></textarea>
+              </div>
+
+              <div class="form-submit-row">
+                <button type="submit" class="btn btn-white">Отправить заявку на расчёт</button>
+                <p class="form-consent">Нажимая кнопку, вы соглашаетесь на обратный звонок для согласования замера и сметы.</p>
+              </div>
+            </form>
+
+            <div class="form-result" data-form-result>
+              <strong>Заявка сформирована</strong>
+              <p style="margin:0;font-size:0.9rem;" data-result-summary></p>
+              <div class="form-result-actions">
+                <a href="#" class="btn btn-white" data-result-wa target="_blank" rel="noopener noreferrer">Отправить в WhatsApp</a>
+                <a href="#" class="btn btn-outline" data-result-tg target="_blank" rel="noopener noreferrer">Открыть Telegram</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-grid">
+      <div class="footer-col">
+        <span class="footer-col-title" data-bind="brandName">МАСТЕРСКАЯ КОРПУСА</span>
+        <p>Индивидуальное изготовление кухонь, шкафов и гардеробных систем на заказ.</p>
+        <p data-bind="city">Москва и Московская область</p>
+      </div>
+      <div class="footer-col">
+        <span class="footer-col-title">Разделы</span>
+        <a href="#about">О производстве</a>
+        <a href="#services">Направления работы</a>
+        <a href="#projects">Проекты</a>
+        <a href="#testimonials">Отзывы</a>
+        <a href="#contact">Контакты и заявка</a>
+      </div>
+      <div class="footer-col">
+        <span class="footer-col-title">Связь</span>
+        <a href="tel:+79000000000" data-bind-tel data-bind="phoneDisplay">+7 (900) 000-00-00</a>
+        <span data-bind="address">г. Москва, ул. Промышленная, д. 11, стр. 3</span>
+        <span data-bind="workHours">Ежедневно с 09:30 до 20:30</span>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span data-bind="brandName">МАСТЕРСКАЯ КОРПУСА</span>
+      <span>Демо-шаблон для мебельного производства · Данные редактируются в config.js</span>
+    </div>
+  </footer>
+
+  <!-- Modal: wh-1107 Booking Consultation / Free Measurement -->
+  <div class="modal-backdrop" id="measureModal" role="dialog" aria-modal="true" aria-labelledby="measureModalTitle">
+    <div class="modal-card">
+      <button type="button" class="modal-close" data-close-modal aria-label="Закрыть окно">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+          <line x1="5" y1="5" x2="19" y2="19" />
+          <line x1="19" y1="5" x2="5" y2="19" />
+        </svg>
+      </button>
+      <div class="modal-media">
+        <img src="assets/services.jpg" alt="Образцы фасадов и фурнитуры на выезде" />
+      </div>
+      <div class="modal-body">
+        <div>
+          <span class="kicker">Выезд технолога</span>
+          <h3 class="section-heading" id="measureModalTitle" style="font-size:2rem;">Бесплатный замер с образцами</h3>
+          <p style="margin:10px 0 0;font-size:0.9rem;">
+            Привезём каталоги Egger, эмаль и каменные декоры, снимем точные размеры и подготовим смету в 2 вариантах бюджета.
+          </p>
+        </div>
+
+        <form class="underline-form" data-lead-form>
+          <div class="u-field">
+            <label for="modalName">Ваше имя *</label>
+            <input id="modalName" name="name" type="text" placeholder="Имя" required />
+          </div>
+          <div class="u-field">
+            <label for="modalPhone">Телефон *</label>
+            <input id="modalPhone" name="phone" type="tel" placeholder="+7 (9__) ___-__-__" required />
+          </div>
+          <div class="u-field">
+            <label for="modalCategory">Изделие</label>
+            <select id="modalCategory" name="category">
+              <option value="Кухня на заказ">Кухня на заказ</option>
+              <option value="Встроенный шкаф">Встроенный шкаф</option>
+              <option value="Гардеробная система">Гардеробная система</option>
+              <option value="Прихожая">Прихожая</option>
+              <option value="Мебель в санузел">Мебель в санузел</option>
+            </select>
+          </div>
+          <div class="u-field">
+            <label for="modalNote">Удобный день или район</label>
+            <input id="modalNote" name="note" type="text" placeholder="Например, суббота после 14:00, ЮЗАО" />
+          </div>
+          <button type="submit" class="btn btn-white">Записаться на замер</button>
+        </form>
+
+        <div class="form-result" data-form-result>
+          <strong>Запись сформирована</strong>
+          <p style="margin:0;font-size:0.9rem;" data-result-summary></p>
+          <div class="form-result-actions">
+            <a href="#" class="btn btn-white" data-result-wa target="_blank" rel="noopener noreferrer">Отправить в WhatsApp</a>
+            <a href="#" class="btn btn-outline" data-result-tg target="_blank" rel="noopener noreferrer">Открыть Telegram</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal: Project Detail Lightbox -->
+  <div class="modal-backdrop" id="projectModal" role="dialog" aria-modal="true" aria-labelledby="projectModalTitle">
+    <div class="modal-card">
+      <button type="button" class="modal-close" data-close-modal aria-label="Закрыть окно">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+          <line x1="5" y1="5" x2="19" y2="19" />
+          <line x1="19" y1="5" x2="5" y2="19" />
+        </svg>
+      </button>
+      <div class="modal-media">
+        <img src="assets/hero.jpg" alt="Проект мебели" id="projectModalImg" />
+      </div>
+      <div class="modal-body" style="justify-content:space-between;">
+        <div>
+          <span class="kicker" id="projectModalDistrict">Район</span>
+          <h3 class="section-heading" id="projectModalTitle" style="font-size:2rem;">Проект</h3>
+          <p id="projectModalSpecs" style="margin-top:16px;font-size:0.95rem;"></p>
+          <p id="projectModalTimeline" style="margin-top:12px;color:var(--accent-sand);font-size:0.9rem;"></p>
+        </div>
+        <button type="button" class="btn btn-white" id="projectModalCalcBtn">Рассчитать такой проект</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="config.js"></script>
+  <script src="main.js"></script>
+</body>
+</html>
