@@ -502,7 +502,18 @@ textarea {
 /* About 50/50 split */
 .split-50 {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: 1fr;
+}
+
+.split-media,
+.split-body {
+  min-width: 0;
+}
+
+@media (min-width: 1025px) {
+  .split-50 {
+    grid-template-columns: 1fr 1fr;
+  }
 }
 
 .split-media {
@@ -552,7 +563,8 @@ textarea {
 .fact-list strong {
   color: var(--accent-sand);
   font-weight: 500;
-  white-space: nowrap;
+  text-align: right;
+  overflow-wrap: anywhere;
 }
 
 /* 4-column Benefits */
@@ -688,8 +700,14 @@ textarea {
   background-color: var(--bg-espresso);
 }
 
+.services-photo-box {
+  overflow: hidden;
+  max-width: 100%;
+}
+
 .services-photo-box img {
   width: 100%;
+  max-width: 100%;
   height: 100%;
   object-fit: cover;
   transition: opacity 0.35s ease, transform 0.6s var(--ease-arch);
@@ -1268,5 +1286,51 @@ textarea {
     border-bottom: 1px solid var(--line-hairline);
     min-height: 220px;
     max-height: 260px;
+  }
+
+  body {
+    padding-bottom: 68px;
+  }
+}
+
+/* Demo badge and mobile action bar */
+.demo-pill {
+  display: inline-block;
+  margin-bottom: 14px;
+  padding: 6px 12px;
+  border: 1px solid rgba(236, 208, 154, 0.36);
+  background: rgba(28, 22, 18, 0.72);
+  color: var(--accent-sand);
+  font-size: 0.74rem;
+  line-height: 1.35;
+  letter-spacing: 0.02em;
+  border-radius: 3px;
+  max-width: 100%;
+}
+
+.mobile-call-bar {
+  display: none;
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 45;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  padding: 10px 14px calc(10px + env(safe-area-inset-bottom));
+  background: rgba(28, 22, 18, 0.96);
+  border-top: 1px solid var(--line-hairline);
+  backdrop-filter: blur(10px);
+}
+
+.mobile-call-bar .btn {
+  width: 100%;
+  min-height: 44px;
+  justify-content: center;
+}
+
+@media (max-width: 720px) {
+  .mobile-call-bar {
+    display: grid;
   }
 }

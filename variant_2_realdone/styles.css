@@ -911,4 +911,49 @@ textarea {
   .topbar-phone {
     display: none;
   }
+
+  body {
+    padding-bottom: 68px;
+  }
+
+  .mobile-call-bar {
+    display: grid;
+  }
+}
+
+.demo-banner {
+  background: #1f0e05;
+  color: #ecd09a;
+  text-align: center;
+  font-size: 0.76rem;
+  line-height: 1.35;
+  padding: 7px 14px;
+  border-bottom: 1px solid rgba(236, 208, 154, 0.2);
+}
+
+.mobile-call-bar {
+  display: none;
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 55;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  padding: 10px 14px calc(10px + env(safe-area-inset-bottom));
+  background: rgba(55, 26, 9, 0.96);
+  border-top: 1px solid var(--line-dark);
+  backdrop-filter: blur(10px);
+}
+
+.mobile-call-bar .btn {
+  width: 100%;
+  min-height: 44px;
+  justify-content: center;
+}
+
+@media (max-width: 720px) {
+  .mobile-call-bar {
+    display: grid;
+  }
 }
